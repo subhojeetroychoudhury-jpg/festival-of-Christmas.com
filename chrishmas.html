@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<title>Welcome Jollyous Stranger</title>
+	<style>
+		body {
+			background-image: url("https://th.bing.com/th/id/OIP.pA-n9VToMi3sI2I756WN_gHaEO?rs=1&pid=ImgDetMain.jpg");
+			background-size: cover;
+			font-family: Calibri, sans-serif;
+			color: white;
+			margin: 0;
+			overflow-x: hidden;
+		}
+
+		.navbar {
+			background: crimson;
+			padding: 15px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			position: sticky;
+			top: 0;
+		}
+
+		.logo a {
+			font-size: 28px;
+			font-weight: bold;
+			color: white;
+			text-decoration: none;
+		}
+
+		.navbar li {
+			display: inline-block;
+			margin-right: 20px;
+		}
+
+		.navbar li a {
+			color: white;
+			font-size: 18px;
+			font-weight: bold;
+			text-decoration: none;
+		}
+
+		.navbar li a:hover {
+			color: yellow;
+			transition: 0.3s;
+		}
+
+		h1 {
+			animation: fadeIn 2s ease-in-out;
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(-20px);
+			}
+
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		.hidden {
+			display: none;
+		}
+
+		#gift {
+			font-size: 40px;
+			cursor: pointer;
+			margin-top: 20px;
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- Navigation -->
+	<nav class="navbar">
+		<div class="logo"><a href="chrishmas.html">Festival of Christmas</a></div>
+		<ul>
+			<li><a href="chrishmas.html">Home</a></li>
+			<li><a href="about the dev.html">About</a></li>
+			<li><a href="contact.html">Contact</a></li>
+			<li><a href="sign in.html">Sign In</a></li>
+			<li><a href="sign up.html">Sign Up</a></li>
+		</ul>
+		<input type="text" id="searchBox" placeholder="Search..">
+
+	</nav>
+
+	<!-- Content -->
+	<h1 style="color:yellow;">What do we mean by Christmas?</h1>
+	<p id="christmasInfo" class="hidden">
+		Christmas is an annual festival commemorating the birth of Jesus Christ...
+	</p>
+	<button onclick="toggleInfo()">Read More</button>
+
+	<!-- Gift Surprise -->
+	<div id="gift" onclick="showFact()">🎁</div>
+	<p id="fact" class="hidden"></p>
+
+	<!-- Music -->
+	<button onclick="toggleMusic()">Play Music</button>
+	<audio id="music" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+
+	<!-- Snow Animation -->
+	<canvas id="snowCanvas"></canvas>
+
+	<script>
+		// Toggle content
+		function toggleInfo() {
+			let info = document.getElementById("christmasInfo");
+			info.classList.toggle("hidden");
+		}
+
+		// Search functionality
+		function searchFunction() {
+			let query = document.getElementById("searchBox").value;
+			alert("You searched for: " + query);
+		}
+
+		// Gift surprise
+		function showFact() {
+			let facts = [
+				"Did you know? The first Christmas tree appeared in Germany in the 16th century!",
+				"Santa Claus is based on Saint Nicholas, a generous bishop from the 4th century.",
+				"In Japan, Christmas is often celebrated with fried chicken!"
+			];
+			let fact = facts[Math.floor(Math.random() * facts.length)];
+			document.getElementById("fact").innerText = fact;
+			document.getElementById("fact").classList.remove("hidden");
+		}
+
+		// Music toggle
+		function toggleMusic() {
+			let music = document.getElementById("music");
+			if (music.paused) {
+				music.play();
+			} else {
+				music.pause();
+			}
+		}
+
+		// Snow animation with mouse interaction
+		let canvas = document.getElementById("snowCanvas");
+		let ctx = canvas.getContext("2d");
+		canvas.width = window.innerWidth;
+		canvas.height = window.innerHeight;
+
+		let snowflakes = [];
+		function createSnowflakes() {
+			let x = Math.random() * canvas.width;
+			let y = Math.random() * canvas.height;
+			let radius = Math.random() * 4 + 1;
+			let speed = Math.random() + 0.5;
+			snowflakes.push({ x, y, radius, speed });
+		}
+
+		function drawSnowflakes() {
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			ctx.fillStyle = "white";
+			ctx.beginPath();
+			for (let flake of snowflakes) {
+				ctx.moveTo(flake.x, flake.y);
+				ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+			}
+			ctx.fill();
+			updateSnowflakes();
+		}
+
+		function updateSnowflakes() {
+			for (let flake of snowflakes) {
+				flake.y += flake.speed;
+				if (flake.y > canvas.height) {
+					flake.y = 0;
+					flake.x = Math.random() * canvas.width;
+				}
+			}
+		}
+
+		setInterval(() => {
+			createSnowflakes();
+			drawSnowflakes();
+		}, 50);
+
+		// Speed up snow when mouse moves
+		window.addEventListener("mousemove", () => {
+			for (let flake of snowflakes) {
+				flake.speed += 0.2;
+			}
+		});
+	</script>
+
+</body>
+
+</html>

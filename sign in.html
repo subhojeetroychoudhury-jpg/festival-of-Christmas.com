@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>Sign In</title>
+  <style>
+    body {
+      background: linear-gradient(135deg, #ff0000, #800000);
+      font-family: 'Segoe UI', Arial, sans-serif;
+      text-align: center;
+      color: white;
+      margin: 0;
+      padding: 0;
+    }
+
+    form {
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 15px;
+      display: inline-block;
+      margin-top: 80px;
+      width: 350px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    h1 {
+      color: #ffcc00;
+      font-size: 2em;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    input[type=text],
+    input[type=password] {
+      padding: 12px;
+      margin: 12px 0;
+      border-radius: 8px;
+      border: none;
+      width: 90%;
+      font-size: 1em;
+    }
+
+    button {
+      padding: 12px 25px;
+      margin: 10px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .loginbtn {
+      background: linear-gradient(45deg, #ffcc00, #ff6600);
+      color: black;
+    }
+
+    .cancelbtn {
+      background: linear-gradient(45deg, #333, #111);
+      color: white;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .psw a {
+      color: #00ffff;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .psw a:hover {
+      text-decoration: underline;
+    }
+
+    p {
+      background-color: rgba(255, 255, 255, 0.8);
+      color: black;
+      padding: 8px;
+      border-radius: 6px;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <form onsubmit="return validateForm()">
+    <h1>✨ Sign In ✨</h1>
+
+    <input type="text" id="uname" placeholder="Enter Username" name="uname" required><br>
+    <input type="password" id="psw" placeholder="Enter Password" name="psw" required>
+    <input type="checkbox" onclick="togglePassword()"> Show Password <br>
+
+    <input type="checkbox" checked="checked" name="remember"> Remember me <br>
+
+    <button type="submit" class="loginbtn">Login</button>
+    <button type="button" class="cancelbtn" onclick="clearForm()">Cancel</button><br>
+
+    <p><span class="psw">Forgot <a href="password.html">password?</a></span></p>
+  </form>
+
+  <script>
+    function validateForm() {
+      let uname = document.getElementById("uname").value;
+      let psw = document.getElementById("psw").value;
+
+      if (uname === "" || psw === "") {
+        alert("Please fill in all fields!");
+        return false;
+      } else {
+        alert("Login successful! Welcome " + uname);
+        return true;
+      }
+    }
+
+    function togglePassword() {
+      let psw = document.getElementById("psw");
+      psw.type = psw.type === "password" ? "text" : "password";
+    }
+
+    function clearForm() {
+      document.getElementById("uname").value = "";
+      document.getElementById("psw").value = "";
+      alert("Form cleared!");
+    }
+  </script>
+</body>
+
+</html>
